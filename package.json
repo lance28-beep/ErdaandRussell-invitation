@@ -7,7 +7,11 @@
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
-    "images:webp": "tsx scripts/convert-to-webp.ts"
+    "images:webp": "tsx scripts/convert-to-webp.ts",
+    "analyze": "ANALYZE=true next build",
+    "analyze:explore": "source-map-explorer '.next/static/chunks/**/*.js' --no-border --html bundles.html",
+    "lhci:autorun": "lhci autorun --collect.numberOfRuns=3 --collect.url=http://localhost:3000 --collect.settings.chromeFlags=\"--headless=new --no-sandbox\"",
+    "perf:audit": "pnpm build && next start -p 3000 & sleep 5 && pnpm lhci:autorun; kill %1"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",
@@ -74,15 +78,26 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@next/bundle-analyzer": "^16.0.1",
     "@tailwindcss/postcss": "^4.1.9",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "critters-webpack-plugin": "^3.0.2",
     "postcss": "^8.5",
     "sharp": "^0.34.4",
+    "source-map-explorer": "^2.5.3",
     "tailwindcss": "^4.1.9",
     "tsx": "^4.20.6",
     "tw-animate-css": "1.3.3",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Edge versions",
+    "last 2 Safari major versions",
+    "not dead"
+  ]
 }

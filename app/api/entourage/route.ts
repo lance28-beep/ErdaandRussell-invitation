@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 
 // Replace this with your Entourage Google Apps Script URL
-const ENTOURAGE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyM8Y1wCbj9DS9Xx5KRmGpthPwyBoc5p4Q-pK9ahGhqEMkaW3xJBDCG4liTvpAre2OH/exec'
+const ENTOURAGE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2YHBmO7VvU7MFoSdxgUZEPsi8dzjyEGXKLLNtzHdu7F6FJ1j4bBCV1S-N9MjVVQoh7g/exec'
 
 // Entourage interface
 export interface Entourage {

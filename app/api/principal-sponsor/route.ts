@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 
 // You'll need to replace this with your PrincipalSponsor Google Apps Script URL
-const PRINCIPAL_SPONSOR_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuxHTqr2IRF6VqGHaIyDP2mkPJ0OK7juAMKbvHwV5oEGS9hZNXsBh2NKgb1XIPiCg4/exec'
+const PRINCIPAL_SPONSOR_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMcNu53p3zkn7T-_LIZYNwV5ogi3MQ3ORC1RpYWyRpP1sK-QbSt4sfst2lIzGY4KXBiA/exec'
 
 // PrincipalSponsor interface matching the Google Sheets structure
 export interface PrincipalSponsor {

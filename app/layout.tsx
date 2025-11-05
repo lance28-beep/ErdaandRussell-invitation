@@ -136,6 +136,10 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#525E2C" />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
+        <link rel="preconnect" href="https://vitals.vercel-insights.com" crossOrigin="anonymous" />
       </head>
       <body className={`${inter.variable} ${greatVibes.variable} font-inter antialiased text-foreground`}>
         <Navbar />

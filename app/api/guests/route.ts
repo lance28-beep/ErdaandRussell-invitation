@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzyRz2FAGgEvY2ACWD9tItrnK4Q4IhAzAE3MFeCoFluu4BX4GEUEzSE1Ioue3WHKugp/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIXOrb8Dgy5YGu5BT6JGMbua3hqpEIayeEHT1vkSCaXbyP-Bv_B_WWlkTRnK12Ql9kjA/exec'
 
 // Guest interface matching the Google Sheets structure
 export interface Guest {

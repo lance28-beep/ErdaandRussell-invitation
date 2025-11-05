@@ -1,5 +1,11 @@
+import bundleAnalyzer from '@next/bundle-analyzer'
+
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true',
+})
+
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const baseConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -13,7 +19,10 @@ const nextConfig = {
         hostname: "**",
       },
     ],
-    unoptimized: true,
+    // Enable Next/Image optimization for better performance
+    unoptimized: false,
+    deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536],
+    imageSizes: [16, 24, 32, 48, 64, 96, 128, 256],
   },
   headers: async () => {
     return [
@@ -42,8 +51,27 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" }
+        ],
+      },
+      {
+        source: "/:all*(svg|jpg|jpeg|png|gif|webp|avif|ico)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" }
+        ],
+      },
     ]
   },
 }
+
+const nextConfig = withBundleAnalyzer({
+  ...baseConfig,
+  webpack(config) {
+    return config
+  },
+});
 
 export default nextConfig
